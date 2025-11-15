@@ -10,7 +10,7 @@ MONGODB_URL = process.env.MONGODB_URL;
 app.use(express.json());
 
 //CONEXIÓN CON BASE DE DATOS
-moongose.connect(MONGODB_URL)
+mongoose.connect(MONGODB_URL)
 .then(() => {
     console.log('Conexión exitosa a MongoDB Atlas')
 })
@@ -23,5 +23,5 @@ moongose.connect(MONGODB_URL)
 //hyjlgiku
 
 app.listen(PORT, () => {
-    console.log(`Servidor Corriendo en https://localhost:)
+    console.log(`Servidor Corriendo en https://localhost:${PORT}`)
 })
