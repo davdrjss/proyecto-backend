@@ -20,7 +20,11 @@ mongoose.connect(MONGODB_URL)
 })
 
 //RUTAS
-const
+const juegoRoutes = require('./routes')
+app.use('/api/juegos', juegoRoutes)
+
+const resenasRoutes = require('./routes/juegoRoutes')
+app.use('/api/resenas', resenasRoutes)
 
 app.listen(PORT, () => {
     console.log(`Servidor Corriendo en https://localhost:${PORT}`)
