@@ -48,7 +48,6 @@ exports.obtenerJuegoPorId = async (req, res) => {
   }
 };
 
-// U - Actualizar juego
 exports.actualizarJuego = async (req, res) => {
   try {
     const juego = await Juego.findByIdAndUpdate(

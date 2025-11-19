@@ -20,7 +20,7 @@ mongoose.connect(MONGODB_URL)
 })
 
 //RUTAS
-//hyjlgiku
+const
 
 app.listen(PORT, () => {
     console.log(`Servidor Corriendo en https://localhost:${PORT}`)
