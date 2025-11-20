@@ -9,77 +9,77 @@ const Juego = require('../models/Juego'); // Importa el modelo Juego de Mongoose
 // 404 = Recurso no encontrado
 // 500 = Error interno del servidor
 
-// C - Crear JUEGO
+// Crear JUEGO
 exports.crearJuego = async (req, res) => {
   try {
-    const nuevoJuego = new Juego(req.body); // Crea un nuevo objeto Juego con los datos enviados en el body
-    await nuevoJuego.save(); // Guarda el juego en la base de datos
-    res.status(201).json(nuevoJuego); // Retorna el juego creado con código 201 (creado)
+    const nuevoJuego = new Juego(req.body); 
+    await nuevoJuego.save(); 
+    res.status(201).json(nuevoJuego); 
   } catch (error) {
-    res.status(400).json({ // Si hay error, retorna código 400 y mensaje
+    res.status(400).json({ 
       error: 'Error al agregar juego. Verifique campos',
       details: error.message
     });
   }
 };
 
-// R - Obtener todos los juegos
+// Obtener todos los juegos
 exports.obtenerJuegos = async (req, res) => {
   try {
-    const juegos = await Juego.find(); // Obtiene todos los juegos de la base de datos
-    res.status(200).json(juegos); // Retorna los juegos con código 200 (OK)
+    const juegos = await Juego.find(); 
+    res.status(200).json(juegos); 
   } catch (error) {
-    res.status(500).json({ error: 'Error interno del servidor al obtener juegos' }); // Error servidor
+    res.status(500).json({ error: 'Error interno del servidor al obtener juegos' }); 
   }
 };
 
-// R - Obtener juego por ID
+// Obtener juego por ID
 exports.obtenerJuegoPorId = async (req, res) => {
   try {
-    const juego = await Juego.findById(req.params.id); // Busca un juego por su ID
+    const juego = await Juego.findById(req.params.id); 
 
     if (!juego) {
-      return res.status(404).json({ msg: 'Juego no encontrado' }); // Si no existe, retorna 404
+      return res.status(404).json({ msg: 'Juego no encontrado' }); 
     }
 
-    res.status(200).json(juego); // Si existe, retorna el juego con código 200
+    res.status(200).json(juego); 
   } catch (error) {
-    res.status(500).json({ error: 'Error al buscar el juego' }); // Error interno al buscar
+    res.status(500).json({ error: 'Error al buscar el juego' }); 
   }
 };
 
 exports.actualizarJuego = async (req, res) => {
   try {
     const juego = await Juego.findByIdAndUpdate(
-      req.params.id, // ID del juego a actualizar
-      req.body, // Nuevos datos para actualizar
-      { new: true, runValidators: true } // Retorna el juego actualizado y valida campos
+      req.params.id, 
+      req.body, 
+      { new: true, runValidators: true } 
     );
 
     if (!juego) {
-      return res.status(404).json({ msg: 'Juego no encontrado para actualizar' }); // No existe
+      return res.status(404).json({ msg: 'Juego no encontrado para actualizar' }); 
     }
 
-    res.status(200).json(juego); // Retorna el juego actualizado con código 200
+    res.status(200).json(juego); 
   } catch (error) {
-    res.status(400).json({ // Error en los datos enviados
+    res.status(400).json({ 
       error: 'Error al actualizar el juego',
       details: error.message
     });
   }
 };
 
-// D - Eliminar juego
+// Eliminar juego
 exports.eliminarJuego = async (req, res) => {
   try {
-    const juego = await Juego.findByIdAndDelete(req.params.id); // Busca y elimina el juego por ID
+    const juego = await Juego.findByIdAndDelete(req.params.id); 
 
     if (!juego) {
-      return res.status(404).json({ msg: 'Juego no encontrado para eliminar' }); // No existe
+      return res.status(404).json({ msg: 'Juego no encontrado para eliminar' }); 
     }
 
-    res.status(200).json({ msg: 'Juego eliminado exitosamente' }); // Confirmación de eliminación
+    res.status(200).json({ msg: 'Juego eliminado exitosamente' }); 
   } catch (error) {
-    res.status(500).json({ error: 'Error al eliminar el juego' }); // Error interno al eliminar
+    res.status(500).json({ error: 'Error al eliminar el juego' }); 
   }
 };

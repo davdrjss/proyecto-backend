@@ -20,10 +20,10 @@ mongoose.connect(MONGODB_URL)
 })
 
 //RUTAS
-const juegoRoutes = require('./routes')
+const juegoRoutes = require('./routes/juegoRoute')
 app.use('/api/juegos', juegoRoutes)
 
-const resenasRoutes = require('./routes/juegoRoutes')
+const resenasRoutes = require('./routes/juegoRoute')
 app.use('/api/resenas', resenasRoutes)
 
 app.listen(PORT, () => {
